@@ -2,7 +2,7 @@
 
 Use a Windows native-video build of MapGyver with `mapgyver.scene.sprites@1` minor 2 and native Golden curve fields. Version 0.4 uses schema 3. Create a new Point Cloud media for scans authored in earlier releases. Old projects retain their original settings and require their original package.
 
-1. Install `PointCloud-0.4.0.golden-extension` in Manage Extensions. Approve GPU sprites and access to scene files.
+1. Install [PointCloud-0.4.0.golden-extension](dist/PointCloud-0.4.0.golden-extension) in Manage Extensions. Approve GPU sprites and access to scene files.
 2. Add **Point Cloud** from Inputs. Under **Media Parameters / Cloud / Source / Point Cloud File**, select a local Potree 2 `metadata.json` with `hierarchy.bin` and `octree.bin` beside it. Use DEFAULT encoding. You can also choose a supported raw file directly.
 3. Open **3D Editor** on the media row. The editor uses the particle viewport, with an independent sample of the whole scan. Use the existing **Media Preview** panel to monitor the output. The media controls output resolution.
 
@@ -45,16 +45,21 @@ py -3.11 -m venv .venv
 
 ## Building and testing
 
-From the repository root with the pinned tools, the wasm32-unknown-unknown target and a built Golden archive tool, run
+Use Node 26.5.0, Rust with the `wasm32-unknown-unknown` target, a compatible built MapGyver host, and the [Golden extension author CLI](https://github.com/Golden-Geek/GoldenCore/tree/main/packages/golden-extension-tool) on PATH. From this checkout, run the following. The repository includes the compiled decoder and generated schema, so rebuilding them is only necessary when their sources change.
 
 ```powershell
-cargo build --manifest-path extensions/point-cloud/decoder/Cargo.toml --release --locked --target wasm32-unknown-unknown
-Copy-Item target/wasm32-unknown-unknown/release/cloud_decoder.wasm extensions/point-cloud/cloud.wasm
-node extensions/point-cloud/schema.ts
-node extensions/point-cloud/tests/decoder.mjs
-target/debug/MapGyver.exe --export-extension-sdk target/point-cloud/sdk4
-$env:GOLDEN_EXTENSION_ARCHIVE=(Resolve-Path golden/target/debug/golden_extension_archive.exe).Path
-node golden/packages/golden-extension-tool/cli.mjs pack extensions/point-cloud --host target/point-cloud/sdk4/sdk.json --out extensions/point-cloud/dist/PointCloud-0.4.0.golden-extension
+cargo build --manifest-path decoder/Cargo.toml --target-dir decoder/target --release --locked --target wasm32-unknown-unknown
+Copy-Item decoder/target/wasm32-unknown-unknown/release/cloud_decoder.wasm cloud.wasm
+node schema.ts
+node tests/schema.mjs
+node tests/decoder.mjs
+MapGyver.exe --export-extension-sdk ../host-sdk
+golden_extension pack . --host ../host-sdk/sdk.json --out ../PointCloud-local.golden-extension
+```
+
+Run the native check from the [MapGyver2 checkout](https://github.com/Golden-Geek/MapGyver2) with this repository at `extensions/point-cloud`.
+
+```powershell
 node apps/mapgyver/tests/browser/sprite-scenes.mjs extensions/point-cloud/dist/PointCloud-0.4.0.golden-extension target/point-cloud/evidence D:\Scans\walk-potree\metadata.json
 ```
 

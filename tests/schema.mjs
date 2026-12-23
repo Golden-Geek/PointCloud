@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 const read = (name) => readFileSync(new URL('../' + name, import.meta.url), 'utf8');
-const packageData = JSON.parse(read('extension.ts').split('defineExtension(')[1].split(');\n')[0]);
+const packageData = JSON.parse(
+	read('extension.ts').split('defineExtension(')[1].replace(/\);\s*$/, '')
+);
 const scene = JSON.parse(read('scene.json'));
 const fields = packageData.authoredTypes[0].fields;
 const find = (path, items = fields) =>
