@@ -64,3 +64,9 @@ node apps/mapgyver/tests/browser/sprite-scenes.mjs extensions/point-cloud/dist/P
 ```
 
 The native check creates a fresh temporary profile. Use a new evidence path per run. Set `SCENE_TIMING=1` to also record window delivery during an eight-second camera move. Run decoder.mjs with additional metadata.json paths to exercise real out-of-core scans.
+
+## Releases
+
+Push a tag such as `v1.2.3` that matches the version declared by the extension. CI packs and validates one installable archive, then publishes it on the tagged [GitHub release](https://github.com/Golden-Geek/PointCloud/releases).
+
+In MapGyver's Extension Manager, choose **Install from Git URL** and enter `https://github.com/Golden-Geek/PointCloud`. The manager checks for newer stable releases and lets you review an update before enabling it.
