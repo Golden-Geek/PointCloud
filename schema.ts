@@ -505,7 +505,7 @@ const manifest = {
 	name: 'Point Cloud',
 	version: '0.4.1',
 	description:
-		'Stream Potree 2 scans inside MapGyver. Select metadata.json, open the 3D editor and animate the points with live GLSL.',
+		'Stream Potree 2 scans inside MapGyver. Select metadata.json, open the Point Cloud Editor and animate the points with live GLSL.',
 	presentation: {
 		author: 'MapGyver',
 		summary: 'Navigate and animate large LiDAR scans.',
@@ -537,7 +537,14 @@ const manifest = {
 	authoredTypes: [{ id: settings, schema: 3, label: 'Point Cloud', help: 'Potree 2', fields }],
 	ui: [{ entry: 'guide.ts', path: 'ui/guide.js' }],
 	views: [
-		{ id: 'scene', label: '3D Editor', target: settings, module: 'ui/guide.js', category: '3D' }
+		{
+			id: 'scene',
+			label: 'Point Cloud Editor',
+			target: settings,
+			module: 'ui/guide.js',
+			category: 'Media Editors',
+			hostPanel: 'mapgyver:spatial-editor'
+		}
 	],
 	contributes: [
 		{

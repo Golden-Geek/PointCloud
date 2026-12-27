@@ -4,7 +4,7 @@ export default defineExtension({
   "id": "studio.point-cloud",
   "name": "Point Cloud",
   "version": "0.4.1",
-  "description": "Stream Potree 2 scans inside MapGyver. Select metadata.json, open the 3D editor and animate the points with live GLSL.",
+  "description": "Stream Potree 2 scans inside MapGyver. Select metadata.json, open the Point Cloud Editor and animate the points with live GLSL.",
   "presentation": {
     "author": "MapGyver",
     "summary": "Navigate and animate large LiDAR scans.",
@@ -2219,10 +2219,11 @@ export default defineExtension({
   "views": [
     {
       "id": "scene",
-      "label": "3D Editor",
+      "label": "Point Cloud Editor",
       "target": "studio.point-cloud:settings",
       "module": "ui/guide.js",
-      "category": "3D"
+      "category": "Media Editors",
+      "hostPanel": "mapgyver:spatial-editor"
     }
   ],
   "contributes": [

@@ -4,7 +4,7 @@ Use a Windows native-video build of MapGyver with `mapgyver.scene.sprites@1` min
 
 1. Install [PointCloud-0.4.1.golden-extension](https://github.com/Golden-Geek/PointCloud/releases/download/v0.4.1/PointCloud-0.4.1.golden-extension) in Manage Extensions. Approve GPU sprites and access to scene files.
 2. Add **Point Cloud** from Inputs. Under **Media Parameters / Cloud / Source / Point Cloud File**, select a local Potree 2 `metadata.json` with `hierarchy.bin` and `octree.bin` beside it. Use DEFAULT encoding. You can also choose a supported raw file directly.
-3. Open **3D Editor** on the media row. The editor uses the particle viewport, with an independent sample of the whole scan. Use the existing **Media Preview** panel to monitor the output. The media controls output resolution.
+3. Open **Point Cloud Editor** on the media row. The editor uses the particle viewport, with an independent sample of the whole scan. Use the existing **Media Preview** panel to monitor the output. The media controls output resolution.
 
 ## Coordinates and navigation
 
