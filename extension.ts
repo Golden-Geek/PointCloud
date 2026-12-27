@@ -3,7 +3,7 @@ import {defineExtension} from '@golden/sdk';
 export default defineExtension({
   "id": "studio.point-cloud",
   "name": "Point Cloud",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Stream Potree 2 scans inside MapGyver. Select metadata.json, open the 3D editor and animate the points with live GLSL.",
   "presentation": {
     "author": "MapGyver",
@@ -12,9 +12,18 @@ export default defineExtension({
       "Potree",
       "LiDAR",
       "GLSL"
+    ],
+    "icon": "assets/icon.png",
+    "screenshots": [
+      {
+        "path": "assets/point-cloud-scene.jpg",
+        "caption": "A dense point-cloud scene with layered depth and color fringes."
+      }
     ]
   },
   "assets": [
+    "assets/icon.png",
+    "assets/point-cloud-scene.jpg",
     "scene.json",
     "cloud.wasm",
     "THIRD-PARTY.txt",
